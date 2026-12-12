@@ -19,7 +19,7 @@
  *
  */
 
-/*global describe, it, expect, beforeEach, awaitsForDone, beforeAll, afterAll */
+/*global describe, it, expect, beforeEach, awaitsFor, awaitsForDone, beforeAll, afterAll */
 
 define(function (require, exports, module) {
 
@@ -163,6 +163,69 @@ define(function (require, exports, module) {
 
                 // restore word wrap
                 await toggleOption(Commands.TOGGLE_WORD_WRAP, "Toggle word-wrap");
+            });
+
+            it("only runs a provider's visible work between showing and dismissing its preview", function () {
+                const events = [];
+                const preview = {
+                    start: {line: 3, ch: 10},
+                    end: {line: 3, ch: 12},
+                    content: testWindow.document.createElement("button"),
+                    onShown: () => events.push("shown"),
+                    onHidden: () => events.push("hidden")
+                };
+                QuickViewManager.showQuickView(editor, preview);
+                expect(preview.content.isConnected).toBeTrue();
+                expect(events).toEqual(["shown"]);
+                QuickViewManager.hideQuickView();
+                QuickViewManager.hideQuickView();
+                expect(preview.content.isConnected).toBeFalse();
+                expect(events).toEqual(["shown", "hidden"]);
+            });
+
+            it("places a preview on the side and at the edge its provider asks for", async function () {
+                const $popover = testWindow.$("#quick-view-container");
+                const preview = {
+                    start: {line: 20, ch: 10},
+                    end: {line: 20, ch: 14},
+                    content: testWindow.document.createElement("button")
+                };
+                // Where the preview was put. Its box on screen still grows for a moment after it shows.
+                const placed = () => ({
+                    left: parseFloat($popover[0].style.left),
+                    top: parseFloat($popover[0].style.top)
+                });
+                // The line needs room above it, so that the preview is above unless it is asked to be below.
+                editor.setCursorPos(20, 10);
+                editor.setScrollPos(0, 0);
+                await awaitsFor(() => editor.getScrollPos().y === 0 && editor.charCoords(preview.start).top > 200,
+                    "the line to be in view");
+                QuickViewManager.showQuickView(editor, preview);
+                expect($popover.hasClass("preview-bubble-above")).toBeTrue();
+                expect(placed().top).toBeLessThan(editor.charCoords(preview.start).top);
+                QuickViewManager.hideQuickView();
+
+                preview.placement = {side: "below", align: "start"};
+                QuickViewManager.showQuickView(editor, preview);
+                expect($popover.hasClass("preview-bubble-below")).toBeTrue();
+                expect(placed().top).toBeGreaterThan(editor.charCoords(preview.start).bottom);
+                expect(Math.abs(placed().left - editor.charCoords(preview.start).left)).toBeLessThan(1);
+
+                // A provider can move its preview when it changes what the preview shows.
+                preview.placement = {side: "below", align: "end"};
+                preview.content.textContent = "more";
+                await awaitsFor(() => Math.abs(placed().left - editor.charCoords(preview.end).left) < 1,
+                    "the preview to move");
+                expect($popover.hasClass("preview-bubble-below")).toBeTrue();
+                QuickViewManager.hideQuickView();
+            });
+
+            it("keeps the popover on input scroll but dismisses it on editor scroll", async function () {
+                await showPopoverAtPos(3, 12);
+                editor._codeMirror.getInputField().dispatchEvent(new testWindow.Event("scroll"));
+                expect(QuickViewManager.isQuickViewShown()).toBeTrue();
+                editor.getScrollerElement().dispatchEvent(new testWindow.Event("scroll"));
+                expect(QuickViewManager.isQuickViewShown()).toBeFalse();
             });
 
             it("popover is dismissed on escape key press", async function () {
