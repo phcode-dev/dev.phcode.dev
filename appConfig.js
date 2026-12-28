@@ -32,7 +32,7 @@ window.AppConfig = {
         "extension_url": "https://extensions.phcode.dev/extensions/",
         "extension_store_url": "https://store.core.ai/src/",
         "app_notification_url": "https://updates.phcode.io/appNotifications/staging/",
-        "app_update_url": "https://updates.phcode.io/tauri/update-latest-pre-release.json",
+        "app_update_url": "https://updates.phcode.io/electron/update-latest-pre-release.json",
         "extensionTakedownURL": "https://updates.phcode.io/extension_takedown.json",
         "lsp_server_pins": {
             "intelephense": "1.18.5",
@@ -40,7 +40,7 @@ window.AppConfig = {
             "ruff": "0.17.3"
         },
         "linting.enabled_by_default": true,
-        "build_timestamp": "2026-12-28T08:50:48.278Z",
+        "build_timestamp": "2026-12-28T13:03:52.924Z",
         "googleAnalyticsID": "G-FP5S9BKDSJ",
         "googleAnalyticsIDDesktop": "G-D5R1Y6PTS8",
         "mixPanelID": "a7e08ffd43c37767c29b13df1d2e6c62",
@@ -52,7 +52,7 @@ window.AppConfig = {
         "bugsnagEnv": "staging"
     },
     "name": "Phoenix Code",
-    "version": "26.0.1-24022",
+    "version": "26.0.1-24023",
     "apiVersion": "26.0.1",
     "homepage": "https://core.ai",
     "issues": {
