@@ -40,7 +40,7 @@ window.AppConfig = {
             "ruff": "0.17.3"
         },
         "linting.enabled_by_default": true,
-        "build_timestamp": "2026-12-31T13:53:35.092Z",
+        "build_timestamp": "2027-01-01T06:45:34.842Z",
         "googleAnalyticsID": "G-FP5S9BKDSJ",
         "googleAnalyticsIDDesktop": "G-D5R1Y6PTS8",
         "mixPanelID": "a7e08ffd43c37767c29b13df1d2e6c62",
@@ -52,7 +52,7 @@ window.AppConfig = {
         "bugsnagEnv": "staging"
     },
     "name": "Phoenix Code",
-    "version": "26.0.2-24042",
+    "version": "26.0.2-24043",
     "apiVersion": "26.0.2",
     "homepage": "https://core.ai",
     "issues": {
