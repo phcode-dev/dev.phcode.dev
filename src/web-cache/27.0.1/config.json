@@ -39,7 +39,7 @@
             "ruff": "0.17.3"
         },
         "linting.enabled_by_default": true,
-        "build_timestamp": "2027-01-01T14:12:23.817Z",
+        "build_timestamp": "2027-01-01T14:24:16.427Z",
         "googleAnalyticsID": "G-FP5S9BKDSJ",
         "googleAnalyticsIDDesktop": "G-D5R1Y6PTS8",
         "mixPanelID": "a7e08ffd43c37767c29b13df1d2e6c62",
@@ -51,8 +51,8 @@
         "bugsnagEnv": "staging"
     },
     "name": "Phoenix Code",
-    "version": "27.0.0-24048",
-    "apiVersion": "27.0.0",
+    "version": "27.0.1-24049",
+    "apiVersion": "27.0.1",
     "homepage": "https://core.ai",
     "issues": {
         "url": "https://github.com/phcode-dev/phoenix/issues"
