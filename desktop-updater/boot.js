@@ -1,0 +1,1 @@
+!function(){const locale=new URLSearchParams(window.location.search).get("locale");require.config({baseUrl:".",paths:{i18n:"thirdparty/i18n/i18n"},locale:locale||window.navigator.language,waitSeconds:60}),require(["desktop-updater/updater"],function(updater){updater.init()})}();
